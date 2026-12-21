@@ -1128,6 +1128,13 @@ We can't wait to celebrate with you.
           <div class="cap">Please don't be our one pop of color</div>
         </div>
       </div>
+
+      <h2 style="font-family:var(--display); color:var(--wine); font-size:18px; margin:20px 0 4px;">Real-Life Examples</h2>
+      <p style="margin-bottom:10px;">A few real looks that fit the dress code perfectly:</p>
+      <div class="photo-grid" style="grid-template-columns:repeat(2, 1fr);">
+        <div class="frame"><img src="images/style-example-1.jpg" alt="Example of acceptable all-black attire"></div>
+        <div class="frame"><img src="images/style-example-2.jpg" alt="Example of acceptable all-black attire"></div>
+      </div>
     </div>
   </div>
   <div class="status-bar">Done &middot; Internet zone</div>
@@ -1461,6 +1468,13 @@ We can't wait to celebrate with you.
     chatLog.appendChild(div);
     chatLog.scrollTop = chatLog.scrollHeight;
   }
+  function addChatMsgHTML(html, who){
+    var div = document.createElement('div');
+    div.className = 'chat-msg ' + who;
+    div.innerHTML = html;
+    chatLog.appendChild(div);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
   function sendChat(){
     var val = chatInput.value.trim();
     if (!val) return;
@@ -1684,6 +1698,11 @@ We can't wait to celebrate with you.
     var el = winEl('chat');
     el.classList.add('pop-in');
     setTimeout(function(){ el.classList.remove('pop-in'); }, 400);
+
+    // a proactive dress-code reminder up front, since people keep missing it
+    setTimeout(function(){
+      addChatMsgHTML('Quick reminder: the dress code for the reception is all black. A white dress shirt is fine, just keep everything else black. If you\'re not sure what that looks like, check <a href="#" onclick="openWindow(\'style\'); return false;" style="color:inherit; text-decoration:underline; font-weight:600;">Style_Guide.html</a> for examples.', 'them');
+    }, 1800);
   }, 2200);
 })();
 
